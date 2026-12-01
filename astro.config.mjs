@@ -19,7 +19,7 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
-  site: 'https://autroui.com',
+  site: 'https://parcheleon.com',
 
   adapter: cloudflare(),
   i18n: {
