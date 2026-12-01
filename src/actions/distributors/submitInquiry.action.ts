@@ -1,6 +1,10 @@
 // src/actions/distributors/submitInquiry.action.ts
 import { defineAction, ActionError } from 'astro:actions';
 import { z } from 'astro:schema';
+import {
+  DistributorServiceError,
+  submitDistributorInquiry,
+} from '../../services/distributors/distributor.service';
 
 export interface SubmitInquiryResult {
   message: string;
@@ -18,9 +22,15 @@ export const submitInquiry = defineAction({
     comments: z.string().trim().min(2).max(500),
     acceptPrivacy: z.literal(true),
   }),
-  handler: async (_input): Promise<SubmitInquiryResult> => {
+  handler: async (input): Promise<SubmitInquiryResult> => {
     try {
-      const id = crypto.randomUUID();
+      const { id } = await submitDistributorInquiry({
+        name: input.fullName,
+        email_address: input.email,
+        phone: input.phone,
+        message: input.comments,
+      });
+
       return {
         message: 'Inquiry submitted successfully',
         data: {
@@ -28,7 +38,18 @@ export const submitInquiry = defineAction({
           id,
         },
       };
-    } catch {
+    } catch (error) {
+      if (error instanceof DistributorServiceError) {
+        throw new ActionError({
+          code:
+            error.statusCode >= 400 && error.statusCode < 500
+              ? 'BAD_REQUEST'
+              : 'INTERNAL_SERVER_ERROR',
+          message: error.message,
+        });
+      }
+
+      console.error('[submitInquiry] Unexpected error:', error);
       throw new ActionError({
         code: 'INTERNAL_SERVER_ERROR',
         message: 'Failed to process distributor inquiry',

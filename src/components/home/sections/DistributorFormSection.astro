@@ -39,6 +39,7 @@ const t = (homeContent[lang] ?? homeContent.es).distributorForm;
 
       <form
         id="distributor-inquiry-form"
+        data-distributor-form
         class="mt-6 space-y-3"
         novalidate
         data-submit-label={t.submitLabel}
@@ -100,6 +101,8 @@ const t = (homeContent[lang] ?? homeContent.es).distributorForm;
             <input
               type="checkbox"
               name="acceptPrivacy"
+              checked
+              required
               class="w-4 h-4 rounded accent-brand-primary cursor-pointer"
             />
             <span>{t.fields.acceptPrivacy.label}</span>
@@ -110,6 +113,7 @@ const t = (homeContent[lang] ?? homeContent.es).distributorForm;
         <div class="pt-2">
           <button
             type="submit"
+            data-distributor-submit
             class="bg-brand-primary hover:bg-brand-primary-dark text-text-inverse font-bold uppercase text-xs sm:text-sm tracking-wider px-8 py-3 rounded shadow-md transition-colors cursor-pointer"
           >
             {t.submitLabel}
@@ -118,6 +122,7 @@ const t = (homeContent[lang] ?? homeContent.es).distributorForm;
 
         <div
           id="distributor-form-status"
+          data-distributor-feedback
           class="hidden rounded px-4 py-3 text-sm font-semibold"
           role="status"
         ></div>
@@ -129,97 +134,117 @@ const t = (homeContent[lang] ?? homeContent.es).distributorForm;
 <script>
   import { actions } from "astro:actions";
 
-  function setupDistributorForm() {
-    const form = document.getElementById("distributor-inquiry-form") as HTMLFormElement | null;
-    if (!form || form.dataset.bound) return;
-    form.dataset.bound = "true";
+  function initDistributorForm() {
+    const forms = document.querySelectorAll<HTMLFormElement>("[data-distributor-form]");
+    forms.forEach((form) => {
+      if (form.dataset.initialized === "true") return;
+      form.dataset.initialized = "true";
 
-    const statusEl = document.getElementById("distributor-form-status");
-    const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const statusEl = form.querySelector<HTMLElement>("[data-distributor-feedback]");
+      const submitBtn = form.querySelector<HTMLButtonElement>("[data-distributor-submit]");
 
-    const setFieldError = (field: string, msg: string) => {
-      const errEl = form.querySelector<HTMLElement>(`[data-error-for="${field}"]`);
-      if (!errEl) return;
-      if (msg) {
-        errEl.textContent = msg;
-        errEl.classList.remove("hidden");
-      } else {
-        errEl.textContent = "";
-        errEl.classList.add("hidden");
-      }
-    };
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const fd = new FormData(form);
-      const fullName = String(fd.get("fullName") || "").trim();
-      const email = String(fd.get("email") || "").trim();
-      const phone = String(fd.get("phone") || "").trim();
-      const comments = String(fd.get("comments") || "").trim();
-      const acceptPrivacy = fd.get("acceptPrivacy") === "on";
-
-      let valid = true;
-      setFieldError("fullName", "");
-      setFieldError("email", "");
-      setFieldError("phone", "");
-      setFieldError("comments", "");
-      setFieldError("acceptPrivacy", "");
-
-      if (fullName.length < 2) {
-        setFieldError("fullName", form.dataset.errName || "");
-        valid = false;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        setFieldError("email", form.dataset.errEmail || "");
-        valid = false;
-      }
-      if (phone.length < 8) {
-        setFieldError("phone", form.dataset.errPhone || "");
-        valid = false;
-      }
-      if (comments.length < 2) {
-        setFieldError("comments", form.dataset.errComments || "");
-        valid = false;
-      }
-      if (!acceptPrivacy) {
-        setFieldError("acceptPrivacy", form.dataset.errPrivacy || "");
-        valid = false;
-      }
-
-      if (!valid) return;
-
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = form.dataset.submittingLabel || "...";
-      }
-
-      const { data, error } = await actions.distributors.submitInquiry({
-        fullName,
-        email,
-        phone,
-        comments,
-        acceptPrivacy: true,
-      });
-
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = form.dataset.submitLabel || "SUBMIT";
-      }
-
-      if (statusEl) {
-        statusEl.classList.remove("hidden", "bg-green-600/90", "bg-red-700/90");
-        if (error || !data?.data?.success) {
-          statusEl.classList.add("bg-red-700/90", "text-white");
-          statusEl.textContent = form.dataset.errorMsg || "";
+      const setFieldError = (field: string, msg: string) => {
+        const errEl = form.querySelector<HTMLElement>(`[data-error-for="${field}"]`);
+        if (!errEl) return;
+        if (msg) {
+          errEl.textContent = msg;
+          errEl.classList.remove("hidden");
         } else {
-          statusEl.classList.add("bg-green-600/90", "text-white");
-          statusEl.textContent = form.dataset.successMsg || "";
-          form.reset();
+          errEl.textContent = "";
+          errEl.classList.add("hidden");
         }
-      }
+      };
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const fd = new FormData(form);
+        const fullName = String(fd.get("fullName") ?? "").trim();
+        const email = String(fd.get("email") ?? "").trim();
+        const phone = String(fd.get("phone") ?? "").trim();
+        const comments = String(fd.get("comments") ?? "").trim();
+        const acceptPrivacy = fd.get("acceptPrivacy") === "on";
+
+        let valid = true;
+        setFieldError("fullName", "");
+        setFieldError("email", "");
+        setFieldError("phone", "");
+        setFieldError("comments", "");
+        setFieldError("acceptPrivacy", "");
+
+        if (fullName.length < 2) {
+          setFieldError("fullName", form.dataset.errName || "");
+          valid = false;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setFieldError("email", form.dataset.errEmail || "");
+          valid = false;
+        }
+        if (phone.length < 8) {
+          setFieldError("phone", form.dataset.errPhone || "");
+          valid = false;
+        }
+        if (comments.length < 2) {
+          setFieldError("comments", form.dataset.errComments || "");
+          valid = false;
+        }
+        if (!acceptPrivacy) {
+          setFieldError("acceptPrivacy", form.dataset.errPrivacy || "");
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = form.dataset.submittingLabel || "...";
+        }
+        if (statusEl) {
+          statusEl.classList.add("hidden");
+          statusEl.classList.remove("bg-green-600/90", "bg-red-700/90", "text-white");
+        }
+
+        try {
+          const { data, error } = await actions.distributors.submitInquiry({
+            fullName,
+            email,
+            phone,
+            comments,
+            acceptPrivacy: true,
+          });
+
+          if (statusEl) {
+            statusEl.classList.remove("hidden");
+            if (error || !data?.data?.success) {
+              statusEl.classList.add("bg-red-700/90", "text-white");
+              statusEl.textContent = form.dataset.errorMsg || "";
+              return;
+            }
+
+            statusEl.classList.add("bg-green-600/90", "text-white");
+            statusEl.textContent = form.dataset.successMsg || "";
+            form.reset();
+          }
+        } catch {
+          if (statusEl) {
+            statusEl.classList.remove("hidden");
+            statusEl.classList.add("bg-red-700/90", "text-white");
+            statusEl.textContent = form.dataset.errorMsg || "";
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = form.dataset.submitLabel || "SUBMIT";
+          }
+        }
+      });
     });
   }
 
-  setupDistributorForm();
-  document.addEventListener("astro:page-load", setupDistributorForm);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initDistributorForm);
+  } else {
+    initDistributorForm();
+  }
+  document.addEventListener("astro:page-load", initDistributorForm);
 </script>
