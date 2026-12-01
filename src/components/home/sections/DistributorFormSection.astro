@@ -1,0 +1,225 @@
+---
+// src/components/home/sections/DistributorFormSection.astro
+import type { Lang } from "../../../i18n/config.i18n";
+import homeContent from "../../../data/site-home-content.json";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = (homeContent[lang] ?? homeContent.es).distributorForm;
+---
+
+<section
+  id="distributors"
+  class="relative overflow-hidden py-14 sm:py-20 bg-text-primary text-text-inverse"
+>
+  <!-- Background Image -->
+  <img
+    src={t.bgImage}
+    alt={t.bgImageAlt}
+    loading="lazy"
+    class="absolute inset-0 w-full h-full object-cover object-center"
+  />
+  <!-- Dark Overlay -->
+  <div
+    class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/65 to-black/30"
+    aria-hidden="true"
+  ></div>
+
+  <div class="container-site relative z-10">
+    <div class="max-w-lg" data-animate="fade-up">
+      <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+        {t.title}
+      </h2>
+      <p class="mt-2 text-base font-medium text-white/90">
+        {t.subtitle}
+      </p>
+
+      <form
+        id="distributor-inquiry-form"
+        class="mt-6 space-y-3"
+        novalidate
+        data-submit-label={t.submitLabel}
+        data-submitting-label={t.submittingLabel}
+        data-success-msg={t.successMessage}
+        data-error-msg={t.errorMessage}
+        data-err-name={t.fields.fullName.error}
+        data-err-email={t.fields.email.error}
+        data-err-phone={t.fields.phone.error}
+        data-err-comments={t.fields.comments.error}
+        data-err-privacy={t.fields.acceptPrivacy.error}
+      >
+        <div>
+          <input
+            type="text"
+            name="fullName"
+            aria-label={t.fields.fullName.label}
+            placeholder={t.fields.fullName.placeholder}
+            class="w-full rounded bg-surface-base/95 px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-brand-accent"
+          />
+          <p class="hidden text-xs font-semibold text-brand-accent mt-1" data-error-for="fullName"></p>
+        </div>
+
+        <div>
+          <input
+            type="email"
+            name="email"
+            aria-label={t.fields.email.label}
+            placeholder={t.fields.email.placeholder}
+            class="w-full rounded bg-surface-base/95 px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-brand-accent"
+          />
+          <p class="hidden text-xs font-semibold text-brand-accent mt-1" data-error-for="email"></p>
+        </div>
+
+        <div>
+          <input
+            type="tel"
+            name="phone"
+            aria-label={t.fields.phone.label}
+            placeholder={t.fields.phone.placeholder}
+            class="w-full rounded bg-surface-base/95 px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-brand-accent"
+          />
+          <p class="hidden text-xs font-semibold text-brand-accent mt-1" data-error-for="phone"></p>
+        </div>
+
+        <div>
+          <textarea
+            name="comments"
+            rows="4"
+            aria-label={t.fields.comments.label}
+            placeholder={t.fields.comments.placeholder}
+            class="w-full rounded bg-surface-base/95 px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-brand-accent resize-y"
+          ></textarea>
+          <p class="hidden text-xs font-semibold text-brand-accent mt-1" data-error-for="comments"></p>
+        </div>
+
+        <div>
+          <label class="inline-flex items-center gap-2.5 text-xs text-white/95 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              name="acceptPrivacy"
+              class="w-4 h-4 rounded accent-brand-primary cursor-pointer"
+            />
+            <span>{t.fields.acceptPrivacy.label}</span>
+          </label>
+          <p class="hidden text-xs font-semibold text-brand-accent mt-1" data-error-for="acceptPrivacy"></p>
+        </div>
+
+        <div class="pt-2">
+          <button
+            type="submit"
+            class="bg-brand-primary hover:bg-brand-primary-dark text-text-inverse font-bold uppercase text-xs sm:text-sm tracking-wider px-8 py-3 rounded shadow-md transition-colors cursor-pointer"
+          >
+            {t.submitLabel}
+          </button>
+        </div>
+
+        <div
+          id="distributor-form-status"
+          class="hidden rounded px-4 py-3 text-sm font-semibold"
+          role="status"
+        ></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { actions } from "astro:actions";
+
+  function setupDistributorForm() {
+    const form = document.getElementById("distributor-inquiry-form") as HTMLFormElement | null;
+    if (!form || form.dataset.bound) return;
+    form.dataset.bound = "true";
+
+    const statusEl = document.getElementById("distributor-form-status");
+    const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+    const setFieldError = (field: string, msg: string) => {
+      const errEl = form.querySelector<HTMLElement>(`[data-error-for="${field}"]`);
+      if (!errEl) return;
+      if (msg) {
+        errEl.textContent = msg;
+        errEl.classList.remove("hidden");
+      } else {
+        errEl.textContent = "";
+        errEl.classList.add("hidden");
+      }
+    };
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const fullName = String(fd.get("fullName") || "").trim();
+      const email = String(fd.get("email") || "").trim();
+      const phone = String(fd.get("phone") || "").trim();
+      const comments = String(fd.get("comments") || "").trim();
+      const acceptPrivacy = fd.get("acceptPrivacy") === "on";
+
+      let valid = true;
+      setFieldError("fullName", "");
+      setFieldError("email", "");
+      setFieldError("phone", "");
+      setFieldError("comments", "");
+      setFieldError("acceptPrivacy", "");
+
+      if (fullName.length < 2) {
+        setFieldError("fullName", form.dataset.errName || "");
+        valid = false;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setFieldError("email", form.dataset.errEmail || "");
+        valid = false;
+      }
+      if (phone.length < 8) {
+        setFieldError("phone", form.dataset.errPhone || "");
+        valid = false;
+      }
+      if (comments.length < 2) {
+        setFieldError("comments", form.dataset.errComments || "");
+        valid = false;
+      }
+      if (!acceptPrivacy) {
+        setFieldError("acceptPrivacy", form.dataset.errPrivacy || "");
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = form.dataset.submittingLabel || "...";
+      }
+
+      const { data, error } = await actions.distributors.submitInquiry({
+        fullName,
+        email,
+        phone,
+        comments,
+        acceptPrivacy: true,
+      });
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = form.dataset.submitLabel || "SUBMIT";
+      }
+
+      if (statusEl) {
+        statusEl.classList.remove("hidden", "bg-green-600/90", "bg-red-700/90");
+        if (error || !data?.data?.success) {
+          statusEl.classList.add("bg-red-700/90", "text-white");
+          statusEl.textContent = form.dataset.errorMsg || "";
+        } else {
+          statusEl.classList.add("bg-green-600/90", "text-white");
+          statusEl.textContent = form.dataset.successMsg || "";
+          form.reset();
+        }
+      }
+    });
+  }
+
+  setupDistributorForm();
+  document.addEventListener("astro:page-load", setupDistributorForm);
+</script>

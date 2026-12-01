@@ -1,0 +1,450 @@
+{
+  "es": {
+    "brandName": "Parche León® - Inicio",
+    "meta": {
+      "title": "Parche León® | Terapia de Calor de Acción Rápida",
+      "description": "Los parches calientes Parche de León brindan alivio rápido para dolor de espalda, articulaciones y músculos. Disponible en más de 500 tiendas."
+    },
+    "hero": {
+      "headlineLine1": "EL DOLOR SE VA",
+      "headlineLine2": "Y LA FELICIDAD REGRESA",
+      "primaryCta": {
+        "label": "Comprar en Línea",
+        "url": "https://vasalsuper.store/en/products/parche-hotpatch-6-parches"
+      },
+      "secondaryCta": {
+        "label": "Encuentra una Tienda",
+        "url": "#store-locator"
+      },
+      "personAlt": "Persona sintiendo alivio con el empaque oficial de Parche León",
+      "packAlt": "Empaque oficial de Parche León Hot Patch",
+      "prevAria": "Banner anterior",
+      "nextAria": "Siguiente banner",
+      "dotAria": "Ir al banner",
+      "slides": [
+        {
+          "id": "slide-1",
+          "desktopImage": "/images/banners/desktop_image_es-1.webp",
+          "mobileImage": "/images/banners/mobile_image_es-1.webp",
+          "alt": "Banner promocional Parche León 1",
+          "primaryCtaLabel": "Cómpralo en línea",
+          "primaryCtaUrl": "https://vasalsuper.store/products/parche-hotpatch-6-parches",
+          "secondaryCtaLabel": "Encuentra una tienda",
+          "secondaryCtaUrl": "#store-locator"
+        },
+        {
+          "id": "slide-2",
+          "desktopImage": "/images/banners/desktop_image_es-2.webp",
+          "mobileImage": "/images/banners/mobile_image_es-2.png",
+          "alt": "Banner promocional Parche León 2",
+          "primaryCtaLabel": "Cómpralo en línea",
+          "primaryCtaUrl": "https://vasalsuper.store/products/parche-hotpatch-6-parches",
+          "secondaryCtaLabel": "Encuentra una tienda",
+          "secondaryCtaUrl": "#store-locator"
+        },
+        {
+          "id": "slide-3",
+          "desktopImage": "/images/banners/desktop_image_es-3.webp",
+          "mobileImage": "/images/banners/mobile_image_es-3.webp",
+          "alt": "Banner promocional Parche León 3",
+          "primaryCtaLabel": "Cómpralo en línea",
+          "primaryCtaUrl": "https://vasalsuper.store/products/parche-hotpatch-6-parches",
+          "secondaryCtaLabel": "Encuentra una tienda",
+          "secondaryCtaUrl": "#store-locator"
+        },
+        {
+          "id": "slide-4",
+          "desktopImage": "/images/banners/desktop_image_es-4.webp",
+          "mobileImage": "/images/banners/mobile_image_es-4.webp",
+          "alt": "Banner promocional Parche León 4",
+          "primaryCtaLabel": "Cómpralo en línea",
+          "primaryCtaUrl": "https://vasalsuper.store/products/parche-hotpatch-6-parches",
+          "secondaryCtaLabel": "Encuentra una tienda",
+          "secondaryCtaUrl": "#store-locator"
+        },
+        {
+          "id": "slide-5",
+          "desktopImage": "/images/banners/desktop_image_es-5.webp",
+          "mobileImage": "/images/banners/mobile_image_es-5.webp",
+          "alt": "Banner promocional Parche León 5",
+          "primaryCtaLabel": "Cómpralo en línea",
+          "primaryCtaUrl": "https://vasalsuper.store/products/parche-hotpatch-6-parches",
+          "secondaryCtaLabel": "Encuentra una tienda",
+          "secondaryCtaUrl": "#store-locator"
+        },
+        {
+          "id": "slide-6",
+          "desktopImage": "/images/banners/desktop_image_es-6.webp",
+          "mobileImage": "/images/banners/mobile_image_es-6.webp",
+          "alt": "Banner promocional Parche León 6",
+          "primaryCtaLabel": "Cómpralo en línea",
+          "primaryCtaUrl": "https://vasalsuper.store/products/parche-hotpatch-6-parches",
+          "secondaryCtaLabel": "Encuentra una tienda",
+          "secondaryCtaUrl": "#store-locator"
+        },
+        {
+          "id": "slide-7",
+          "desktopImage": "/images/banners/desktop_image_es-7.webp",
+          "mobileImage": "/images/banners/mobile_image_es-7.webp",
+          "alt": "Banner promocional Parche León 7",
+          "primaryCtaLabel": "Cómpralo en línea",
+          "primaryCtaUrl": "https://vasalsuper.store/products/parche-hotpatch-6-parches",
+          "secondaryCtaLabel": "Encuentra una tienda",
+          "secondaryCtaUrl": "#store-locator"
+        },
+        {
+          "id": "slide-8",
+          "desktopImage": "/images/banners/desktop_image_es-8.webp",
+          "mobileImage": "/images/banners/mobile_image_es-8.webp",
+          "alt": "Banner promocional Parche León 8",
+          "primaryCtaLabel": "Còmpralo en línea",
+          "primaryCtaUrl": "https://vasalsuper.store/products/parche-hotpatch-6-parches",
+          "secondaryCtaLabel": "Encuentra una tienda",
+          "secondaryCtaUrl": "#store-locator"
+        }
+      ]
+    },
+    "storeLocator": {
+      "title": "¡Cómpralo en línea o en tu tienda más cercana!",
+      "subtitle": "Disponible en más de 500 tiendas en el noreste y todo Estados Unidos",
+      "placeholder": "Ingresa tu código postal o ciudad",
+      "buttonLabel": "Buscar",
+      "searchingLabel": "Buscando...",
+      "emptyMessage": "¡No se encontró ninguna tienda para esa búsqueda!",
+      "resultsTitle": "Tiendas encontradas",
+      "viewOnMapLabel": "Ver en Google Maps",
+      "selectMapLabel": "Ubicar en el mapa",
+      "seeAllStoresLabel": "Ver todas las tiendas",
+      "mapTitle": "Mapa de ubicación de tienda en Google Maps"
+    },
+    "benefits": {
+      "title": "Alivio Instantáneo del Dolor Cuando Más lo Necesitas",
+      "paragraph1": "Los parches calientes Parche de León brindan a nuestros clientes un alivio de acción rápida para quienes buscan parches analgésicos tópicos para terapia de calor. Si experimentas dolor de espalda o cintura, esguinces, lesiones por esfuerzo o calambres, nuestros parches analgésicos tópicos pueden brindarte el alivio que buscas.",
+      "paragraph2": "¡Nuestro parche adhesivo viene en un práctico tamaño portátil para que puedas llevarlo contigo a donde vayas! Si estás trabajando, haciendo ejercicio, de vacaciones o disfrutando la vida, ¡lleva Parche León contigo! Disponible para compra en línea o al por mayor para distribuidores. Contáctanos hoy para conocer más.",
+      "cards": [
+        {
+          "id": "low-back-pain",
+          "title": "Dolor Lumbar",
+          "description": "Es uno de los problemas más comunes que afecta a 8 de cada 10 personas. Las causas varían según las actividades diarias como agacharse bruscamente, levantar objetos incorrectamente, sentarse con mala postura o conducir por largos períodos, afectando la movilidad.",
+          "image": "/images/home/benefit-1.png",
+          "imageAlt": "Persona tocándose la espalda baja por dolor lumbar"
+        },
+        {
+          "id": "joint-pain",
+          "title": "Dolor Articular",
+          "description": "Es la forma más frecuente de molestia articular y afecta diferentes áreas del cuerpo como muñecas, rodillas, caderas y hombros, derivado de accidentes, lesiones, esguinces o esfuerzo excesivo, limitando el movimiento.",
+          "image": "/images/home/benefit-2.png",
+          "imageAlt": "Persona sujetando su rodilla por dolor articular"
+        },
+        {
+          "id": "muscle-pain",
+          "title": "Dolor Muscular",
+          "description": "El dolor muscular suele ser causado por tensión, sobrecarga o lesión provocada por ejercicio, esfuerzo físico, mala postura o estrés que afecta directamente a los músculos, limitando los movimientos normales.",
+          "image": "/images/home/benefit-3.png",
+          "imageAlt": "Hombre tocándose el cuello y hombro por dolor muscular"
+        }
+      ]
+    },
+    "onlineBanner": {
+      "title": "Compra Parche León® Online",
+      "partnerName": "Vas al Super",
+      "partnerLogo": "/images/stores/vas-al-super-logo.png",
+      "partnerLogoAlt": "Logotipo de Vas al Super",
+      "partnerUrl": "https://vasalsuper.store/en/products/parche-hotpatch-6-parches",
+      "ctaLabel": "Ver todas las tiendas",
+      "ctaHref": "/es/where-to-buy"
+    },
+    "mechanism": {
+      "title": "Cómo Funciona",
+      "paragraph1": "Los parches de calor funcionan aumentando el flujo sanguíneo hacia el área que necesita ayuda, lo que favorece el proceso de recuperación y restaura el movimiento. Cuando aplicas un parche térmico en tus articulaciones y músculos adoloridos, el calor también estimula los sensores de tu cuerpo que envían señales de dolor al cerebro.",
+      "paragraph2": "Esto detiene la llegada de las señales de dolor al cerebro, brindándote alivio inmediato.",
+      "image": "/images/home/body-mechanism.jpg",
+      "imageAlt": "Ilustración anatómica de espalda mostrando zonas de terapia de calor",
+      "productImage": "/images/home/product-pack.png",
+      "productImageAlt": "Empaque oficial de Parche León Hot Patch y sobre individual",
+      "zones": [
+        {
+          "id": "neck",
+          "label": "Cuello",
+          "description": "Alivia la rigidez cervical, tensión por estrés y sobrecarga en la base del cuello.",
+          "topPercent": 16,
+          "leftPercent": 46
+        },
+        {
+          "id": "upper-back",
+          "label": "Espalda Alta",
+          "description": "Relaja los músculos dorsales y omóplatos tras largas jornadas frente al escritorio o esfuerzo físico.",
+          "topPercent": 40,
+          "leftPercent": 48
+        },
+        {
+          "id": "lower-back",
+          "label": "Espalda Baja",
+          "description": "Penetra con calor terapéutico profundo en la zona lumbar para restaurar tu movilidad.",
+          "topPercent": 72,
+          "leftPercent": 52
+        }
+      ]
+    },
+    "distributorForm": {
+      "title": "¿Interesado en Distribuir Nuestros Productos en Tu Tienda?",
+      "subtitle": "Contacta a un representante hoy.",
+      "bgImage": "/images/home/distributor-bg.jpg",
+      "bgImageAlt": "Encargado de farmacia revisando inventario de productos",
+      "fields": {
+        "fullName": {
+          "label": "Tu nombre",
+          "placeholder": "Tu nombre",
+          "error": "Por favor ingresa tu nombre."
+        },
+        "email": {
+          "label": "Tu correo electrónico",
+          "placeholder": "Tu correo electrónico",
+          "error": "Por favor ingresa un correo electrónico válido."
+        },
+        "phone": {
+          "label": "Tu teléfono",
+          "placeholder": "Tu teléfono",
+          "error": "Por favor ingresa un número de teléfono válido."
+        },
+        "comments": {
+          "label": "Tu mensaje",
+          "placeholder": "Tu mensaje",
+          "error": "Por favor ingresa un mensaje."
+        },
+        "acceptPrivacy": {
+          "label": "Acepto la Política de Privacidad.",
+          "error": "Debes aceptar los Términos y Condiciones."
+        }
+      },
+      "submitLabel": "ENVIAR",
+      "submittingLabel": "ENVIANDO...",
+      "successMessage": "¡Mensaje enviado con éxito! Un representante se pondrá en contacto contigo pronto.",
+      "errorMessage": "Error al enviar el mensaje. Por favor intenta de nuevo."
+    }
+  },
+  "en": {
+    "brandName": "Parche Leon® - Home",
+    "meta": {
+      "title": "Parche Leon® | Fast Acting Heat Therapy",
+      "description": "Parche de Leon Hot patches bring fast-acting relief for back, joint, and muscle pain. Available in more than 500 stores."
+    },
+    "hero": {
+      "headlineLine1": "THE PAIN GOES AWAY",
+      "headlineLine2": "AND THE HAPPINESS RETURNS",
+      "primaryCta": {
+        "label": "Buy It Online",
+        "url": "https://vasalsuper.store/en/products/parche-hotpatch-6-parches"
+      },
+      "secondaryCta": {
+        "label": "Find a Store",
+        "url": "#store-locator"
+      },
+      "personAlt": "Person experiencing pain relief holding official Parche Leon package",
+      "packAlt": "Official Parche Leon Hot Patch packaging",
+      "prevAria": "Previous banner",
+      "nextAria": "Next banner",
+      "dotAria": "Go to banner",
+      "slides": [
+        {
+          "id": "slide-1",
+          "desktopImage": "/images/banners/desktop_image_en-1.webp",
+          "mobileImage": "/images/banners/mobile_image_en-1.webp",
+          "alt": "Parche Leon promotional banner 1",
+          "primaryCtaLabel": "Buy it online",
+          "primaryCtaUrl": "https://vasalsuper.store/en/products/parche-hotpatch-6-parches",
+          "secondaryCtaLabel": "Find a store",
+          "secondaryCtaUrl": "#store-locator"
+        },
+        {
+          "id": "slide-2",
+          "desktopImage": "/images/banners/desktop_image_en-2.webp",
+          "mobileImage": "/images/banners/mobile_image_en-2.webp",
+          "alt": "Parche Leon promotional banner 2",
+          "primaryCtaLabel": "Buy it online",
+          "primaryCtaUrl": "https://vasalsuper.store/en/products/parche-hotpatch-6-parches",
+          "secondaryCtaLabel": "Find a store",
+          "secondaryCtaUrl": "#store-locator"
+        },
+        {
+          "id": "slide-3",
+          "desktopImage": "/images/banners/desktop_image_en-3.webp",
+          "mobileImage": "/images/banners/mobile_image_en-3.webp",
+          "alt": "Parche Leon promotional banner 3",
+          "primaryCtaLabel": "Buy it online",
+          "primaryCtaUrl": "https://vasalsuper.store/en/products/parche-hotpatch-6-parches",
+          "secondaryCtaLabel": "Find a store",
+          "secondaryCtaUrl": "#store-locator"
+        },
+        {
+          "id": "slide-4",
+          "desktopImage": "/images/banners/desktop_image_en-4.webp",
+          "mobileImage": "/images/banners/mobile_image_en-4.webp",
+          "alt": "Parche Leon promotional banner 4",
+          "primaryCtaLabel": "Buy it online",
+          "primaryCtaUrl": "https://vasalsuper.store/en/products/parche-hotpatch-6-parches",
+          "secondaryCtaLabel": "Find a store",
+          "secondaryCtaUrl": "#store-locator"
+        },
+        {
+          "id": "slide-5",
+          "desktopImage": "/images/banners/desktop_image_en-5.webp",
+          "mobileImage": "/images/banners/mobile_image_en-5.webp",
+          "alt": "Parche Leon promotional banner 5",
+          "primaryCtaLabel": "Buy it online",
+          "primaryCtaUrl": "https://vasalsuper.store/en/products/parche-hotpatch-6-parches",
+          "secondaryCtaLabel": "Find a store",
+          "secondaryCtaUrl": "#store-locator"
+        },
+        {
+          "id": "slide-6",
+          "desktopImage": "/images/banners/desktop_image_en-6.webp",
+          "mobileImage": "/images/banners/mobile_image_en-6.webp",
+          "alt": "Parche Leon promotional banner 6",
+          "primaryCtaLabel": "Buy it online",
+          "primaryCtaUrl": "https://vasalsuper.store/en/products/parche-hotpatch-6-parches",
+          "secondaryCtaLabel": "Find a store",
+          "secondaryCtaUrl": "#store-locator"
+        },
+        {
+          "id": "slide-7",
+          "desktopImage": "/images/banners/desktop_image_en-7.webp",
+          "mobileImage": "/images/banners/mobile_image_en-7.webp",
+          "alt": "Parche Leon promotional banner 7",
+          "primaryCtaLabel": "Buy it online",
+          "primaryCtaUrl": "https://vasalsuper.store/en/products/parche-hotpatch-6-parches",
+          "secondaryCtaLabel": "Find a store",
+          "secondaryCtaUrl": "#store-locator"
+        },
+        {
+          "id": "slide-8",
+          "desktopImage": "/images/banners/desktop_image_en-8.webp",
+          "mobileImage": "/images/banners/mobile_image_en-8.webp",
+          "alt": "Parche Leon promotional banner 8",
+          "primaryCtaLabel": "Buy it online",
+          "primaryCtaUrl": "https://vasalsuper.store/en/products/parche-hotpatch-6-parches",
+          "secondaryCtaLabel": "Find a store",
+          "secondaryCtaUrl": "#store-locator"
+        }
+      ]
+    },
+    "storeLocator": {
+      "title": "Buy it online or at your nearest store!",
+      "subtitle": "Available in more than 500 stores in the northeastern United States",
+      "placeholder": "Enter your zip code or city",
+      "buttonLabel": "Search",
+      "searchingLabel": "Searching...",
+      "emptyMessage": "No store found!",
+      "resultsTitle": "Matching Stores",
+      "viewOnMapLabel": "Open in Google Maps",
+      "selectMapLabel": "Show on Map",
+      "seeAllStoresLabel": "See all Stores",
+      "mapTitle": "Store location on Google Maps"
+    },
+    "benefits": {
+      "title": "Instant Pain Relief When You Need It Most",
+      "paragraph1": "Parche de Leon Hot patches bring our customers fast-acting relief for those seeking topical analgesic patches for heat therapy. If you are experiencing back or waist pain, sprains, stress injuries and/or cramps our topical analgesic patches can provide the relief you are searching for.",
+      "paragraph2": "Our adhesive patch comes in a convenient portable size so you can carry it with you wherever you go! If you are working, exercising, vacationing, or enjoying life, take Parche Leon with you! Available for online order or bulk purchasing for distributors. Contact us today to learn more.",
+      "cards": [
+        {
+          "id": "low-back-pain",
+          "title": "Low Back Pain",
+          "description": "It is one of the most common problems that affects 8 out of 10 people. The causes can vary depending on daily activities such as sudden bending, lifting objects incorrectly, sitting in a bad posture, driving for long periods and its intensity of pain can go from mild to intense affecting the mobility of the person.",
+          "image": "/images/home/benefit-1.png",
+          "imageAlt": "Person holding lower back experiencing low back pain"
+        },
+        {
+          "id": "joint-pain",
+          "title": "Joint Pain",
+          "description": "It is the most frequent form of arthritis and it affects different areas of the body such as the wrists, knees, hips, shoulders among more joints and the causes can be derived from accidents, injuries, sprains or excessive effort. The symptoms vary and can present swelling, limitation of movement and sensitivity to touch.",
+          "image": "/images/home/benefit-2.png",
+          "imageAlt": "Person holding knee experiencing joint pain"
+        },
+        {
+          "id": "muscle-pain",
+          "title": "Muscle Pain",
+          "description": "Muscle pain is often the cause of a tension, overload or injury caused by exercise, physical effort, poor posture or stress that directly affect the muscles, limiting normal movements.",
+          "image": "/images/home/benefit-3.png",
+          "imageAlt": "Man holding neck and shoulder experiencing muscle pain"
+        }
+      ]
+    },
+    "onlineBanner": {
+      "title": "Buy Parche Leon® Online",
+      "partnerName": "Vas al Super",
+      "partnerLogo": "/images/stores/vas-al-super-logo.png",
+      "partnerLogoAlt": "Vas al Super Logo",
+      "partnerUrl": "https://vasalsuper.store/en/products/parche-hotpatch-6-parches",
+      "ctaLabel": "See all Stores",
+      "ctaHref": "/en/where-to-buy"
+    },
+    "mechanism": {
+      "title": "How It Works",
+      "paragraph1": "Heat Patches work by increasing blood flow to the area that needs help, which helps the healing process and restores movement. When you apply a heat patch or pack to your hurting joints and muscles, the heat also stimulates the sensors in your body that send pain signals to your brain.",
+      "paragraph2": "This stops the brain from getting the pain signals, giving you pain relief right away.",
+      "image": "/images/home/body-mechanism.jpg",
+      "imageAlt": "Anatomical back illustration showing heat therapy target zones",
+      "productImage": "/images/home/product-pack.png",
+      "productImageAlt": "Official Parche Leon Hot Patch box and individual pouch",
+      "zones": [
+        {
+          "id": "neck",
+          "label": "Neck",
+          "description": "Relieves cervical stiffness, stress tension, and soreness at the base of the neck.",
+          "topPercent": 16,
+          "leftPercent": 46
+        },
+        {
+          "id": "upper-back",
+          "label": "Upper back",
+          "description": "Relaxes upper back and shoulder blade muscles after long hours at a desk or physical strain.",
+          "topPercent": 40,
+          "leftPercent": 48
+        },
+        {
+          "id": "lower-back",
+          "label": "Lower back",
+          "description": "Delivers deep therapeutic warmth to the lumbar region to help restore everyday mobility.",
+          "topPercent": 72,
+          "leftPercent": 52
+        }
+      ]
+    },
+    "distributorForm": {
+      "title": "Interested in Distributing Our Products in Your Store?",
+      "subtitle": "Contact a rep today.",
+      "bgImage": "/images/home/distributor-bg.jpg",
+      "bgImageAlt": "Store manager checking product inventory on shelves",
+      "fields": {
+        "fullName": {
+          "label": "Your name",
+          "placeholder": "Your name",
+          "error": "Please enter your name."
+        },
+        "email": {
+          "label": "Your email",
+          "placeholder": "Your email",
+          "error": "Please enter a valid email."
+        },
+        "phone": {
+          "label": "Your phone",
+          "placeholder": "Your phone",
+          "error": "Please enter a valid phone number."
+        },
+        "comments": {
+          "label": "Your message",
+          "placeholder": "Your message",
+          "error": "Please enter a message."
+        },
+        "acceptPrivacy": {
+          "label": "I agree with the Privacy Policy.",
+          "error": "You must accept the Terms and Conditions."
+        }
+      },
+      "submitLabel": "SUBMIT",
+      "submittingLabel": "SENDING...",
+      "successMessage": "Message Sent! A representative will contact you shortly.",
+      "errorMessage": "Message failed. Please try again."
+    }
+  }
+}

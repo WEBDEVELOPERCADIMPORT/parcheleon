@@ -1,0 +1,58 @@
+---
+// src/components/home/sections/OnlinePurchaseBanner.astro
+import type { Lang } from "../../../i18n/config.i18n";
+import homeContent from "../../../data/site-home-content.json";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = (homeContent[lang] ?? homeContent.es).onlineBanner;
+---
+
+<section
+  id="buy-online"
+  class="relative bg-gradient-to-r from-brand-primary to-brand-primary-dark text-text-inverse mt-10 py-12 sm:py-14"
+  data-animate="fade-up"
+>
+  <!-- Floating Shopping Cart Icon -->
+  <div
+    class="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-surface-base shadow-lg flex items-center justify-center border border-border-subtle animate-float-slow"
+    aria-hidden="true"
+  >
+    <svg class="w-8 h-8 text-brand-primary" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2zM7.16 14.26l.04-.12.94-1.7h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 3.5H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.45C4.52 14.87 5.48 16.5 7 16.5h12v-2H7.42c-.14 0-.25-.11-.26-.24z" />
+    </svg>
+  </div>
+
+  <div class="container-site pt-4 flex flex-col items-center text-center gap-6">
+    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+      {t.title}
+    </h2>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-8">
+      <a
+        href={t.partnerUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-transform duration-200 hover:scale-105"
+      >
+        <img
+          src={t.partnerLogo}
+          alt={t.partnerLogoAlt}
+          loading="lazy"
+          class="h-12 sm:h-14 w-auto object-contain drop-shadow"
+        />
+      </a>
+
+      <a
+        href={t.ctaHref}
+        class="inline-flex items-center gap-2 bg-surface-base text-text-primary hover:bg-brand-accent font-bold text-sm px-6 py-3 rounded shadow-md transition-all duration-200 hover:-translate-y-0.5"
+      >
+        <span>{t.ctaLabel}</span>
+        <span aria-hidden="true" class="text-brand-primary font-black">&rsaquo;</span>
+      </a>
+    </div>
+  </div>
+</section>

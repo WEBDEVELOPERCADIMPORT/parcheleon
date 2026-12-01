@@ -1,0 +1,71 @@
+---
+// src/components/how-it-works/sections/StepsSection.astro
+import type { Lang } from "../../../i18n/config.i18n";
+import howContent from "../../../data/site-how-it-works-content.json";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = howContent[lang] ?? howContent.es;
+---
+
+<!-- Compact Hero -->
+<section class="bg-gradient-to-r from-brand-primary to-brand-primary-dark text-text-inverse py-12 sm:py-16">
+  <div class="container-site text-center max-w-3xl" data-animate="fade-up">
+    <span class="inline-block bg-brand-accent text-text-primary text-xs font-extrabold uppercase tracking-widest px-3 py-1 rounded mb-4">
+      {t.hero.badge}
+    </span>
+    <h1 class="font-display text-3xl sm:text-5xl font-black uppercase tracking-tight">
+      {t.hero.title}
+    </h1>
+    <p class="mt-4 text-sm sm:text-base text-white/90 leading-relaxed">
+      {t.hero.subtitle}
+    </p>
+    <div class="mt-6">
+      <a
+        href={t.hero.ctaUrl}
+        class="inline-flex items-center justify-center bg-brand-accent hover:bg-brand-accent-light text-text-primary font-bold uppercase text-xs sm:text-sm tracking-wider px-6 py-3 rounded shadow-md transition-all"
+      >
+        {t.hero.ctaLabel}
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 3-Phase Steps -->
+<section class="bg-surface-muted py-14 sm:py-16">
+  <div class="container-site">
+    <div class="text-center max-w-2xl mx-auto mb-10" data-animate="fade-up">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-primary tracking-tight">
+        {t.steps.title}
+      </h2>
+      <p class="mt-2 text-sm sm:text-base text-text-secondary">
+        {t.steps.subtitle}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {
+        t.steps.items.map((step, index) => (
+          <div
+            class="bg-surface-base border border-border-subtle rounded-md p-6 shadow-sm hover:shadow-md transition-shadow"
+            data-animate="fade-up"
+            data-delay={index * 120}
+          >
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-brand-primary text-text-inverse font-display font-black text-lg mb-4">
+              {step.number}
+            </span>
+            <h3 class="text-lg font-extrabold text-text-primary mb-2">
+              {step.title}
+            </h3>
+            <p class="text-sm leading-relaxed text-text-secondary">
+              {step.description}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

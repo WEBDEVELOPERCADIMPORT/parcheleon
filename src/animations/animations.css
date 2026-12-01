@@ -1,0 +1,123 @@
+/* src/animations/animations.css */
+
+@keyframes plFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes plFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes plSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes plSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes plScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes plPulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(215, 25, 32, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(215, 25, 32, 0);
+  }
+}
+
+@keyframes plFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+[data-animate] {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+[data-animate].is-visible {
+  animation-duration: 0.65s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+}
+
+[data-animate="fade-up"].is-visible {
+  animation-name: plFadeUp;
+}
+
+[data-animate="fade-in"].is-visible {
+  animation-name: plFadeIn;
+}
+
+[data-animate="slide-left"].is-visible {
+  animation-name: plSlideLeft;
+}
+
+[data-animate="slide-right"].is-visible {
+  animation-name: plSlideRight;
+}
+
+[data-animate="scale-in"].is-visible {
+  animation-name: plScaleIn;
+}
+
+.animate-pulse-glow {
+  animation: plPulseGlow 2.2s infinite;
+}
+
+.animate-float-slow {
+  animation: plFloat 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-animate] {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .animate-pulse-glow,
+  .animate-float-slow {
+    animation: none !important;
+  }
+}

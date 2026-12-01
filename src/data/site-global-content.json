@@ -1,0 +1,84 @@
+{
+  "es": {
+    "brandName": "Parche León®",
+    "siteTitle": "Parche León® | Terapia de Calor de Acción Rápida",
+    "defaultDescription": "Parches térmicos analgésicos de acción rápida para aliviar el dolor de espalda, articulaciones y músculos.",
+    "logoAlt": "Logotipo de Parche León",
+    "nav": [
+      { "id": "pain-relief", "label": "ALIVIO DEL DOLOR", "path": "#pain-relief" },
+      { "id": "heat-wrap", "label": "ENVOLTURA TÉRMICA", "path": "how-it-works" },
+      { "id": "distributors", "label": "DISTRIBUIDORES", "path": "#distributors" },
+      { "id": "buy-online", "label": "COMPRA ONLINE", "path": "where-to-buy" }
+    ],
+    "navbar": {
+      "menuToggleAria": "Abrir menú de navegación",
+      "languageLabel": "Idioma",
+      "languages": {
+        "es": "Spanish",
+        "en": "English"
+      }
+    },
+    "footer": {
+      "madeByLabel": "FABRICADO POR:",
+      "makerLogoAlt": "Logotipo de Pharmadel",
+      "makerUrl": "https://www.pharmadel.com/ph-health/parche-de-leon-milagroso/42",
+      "socialLabel": "Síguenos en redes sociales",
+      "facebookUrl": "https://www.facebook.com/pharmadel.us",
+      "facebookAria": "Facebook de Pharmadel",
+      "instagramUrl": "https://www.instagram.com/pharmadel.us/",
+      "instagramAria": "Instagram de Pharmadel",
+      "exclusiveLinesLabel": "Encuentra nuestras líneas exclusivas de productos en:",
+      "partnerLogoAlt": "Logotipo de Vas al Super",
+      "partnerUrl": "https://vasalsuper.store/en/products/parche-hotpatch-6-parches",
+      "copyright": "© 2026 Parche León. Todos los derechos reservados."
+    },
+    "notFound": {
+      "title": "404 - Página no encontrada",
+      "code": "404",
+      "heading": "¡Ups! Página no encontrada",
+      "description": "La página o el idioma que buscas no existe o fue movido.",
+      "ctaText": "Volver al inicio"
+    }
+  },
+  "en": {
+    "brandName": "Parche Leon®",
+    "siteTitle": "Parche Leon® | Fast Acting Heat Therapy",
+    "defaultDescription": "Fast-acting topical analgesic heat patches for back, joint, and muscle pain relief.",
+    "logoAlt": "Parche Leon Logo",
+    "nav": [
+      { "id": "pain-relief", "label": "PAIN RELIEF", "path": "#pain-relief" },
+      { "id": "heat-wrap", "label": "HEAT WRAP", "path": "how-it-works" },
+      { "id": "distributors", "label": "DISTRIBUTORS", "path": "#distributors" },
+      { "id": "buy-online", "label": "BUY ONLINE", "path": "where-to-buy" }
+    ],
+    "navbar": {
+      "menuToggleAria": "Open navigation menu",
+      "languageLabel": "Language",
+      "languages": {
+        "es": "Spanish",
+        "en": "English"
+      }
+    },
+    "footer": {
+      "madeByLabel": "MADE BY:",
+      "makerLogoAlt": "Pharmadel Logo",
+      "makerUrl": "https://www.pharmadel.com/ph-health/parche-de-leon-milagroso/42",
+      "socialLabel": "Follow us on social media",
+      "facebookUrl": "https://www.facebook.com/pharmadel.us",
+      "facebookAria": "Pharmadel Facebook",
+      "instagramUrl": "https://www.instagram.com/pharmadel.us/",
+      "instagramAria": "Pharmadel Instagram",
+      "exclusiveLinesLabel": "Find our exclusive product lines at:",
+      "partnerLogoAlt": "Vas al Super Logo",
+      "partnerUrl": "https://vasalsuper.store/en/products/parche-hotpatch-6-parches",
+      "copyright": "© 2026 Parche Leon. All Rights Reserved."
+    },
+    "notFound": {
+      "title": "404 - Page Not Found",
+      "code": "404",
+      "heading": "Oops! Page not found",
+      "description": "The page or language you are looking for does not exist or has been moved.",
+      "ctaText": "Return to Home"
+    }
+  }
+}

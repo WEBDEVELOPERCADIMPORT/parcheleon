@@ -1,0 +1,35 @@
+---
+// src/components/home/components/BenefitCard.astro
+interface Props {
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  delay?: number;
+}
+
+const { title, description, image, imageAlt, delay = 0 } = Astro.props;
+---
+
+<article
+  class="group bg-surface-card border border-border-subtle rounded-md overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col"
+  data-animate="fade-up"
+  data-delay={delay}
+>
+  <div class="aspect-[4/3] w-full overflow-hidden bg-surface-muted">
+    <img
+      src={image}
+      alt={imageAlt}
+      loading="lazy"
+      class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+    />
+  </div>
+  <div class="p-5 flex-1 flex flex-col">
+    <h3 class="text-lg font-extrabold text-text-primary mb-2">
+      {title}
+    </h3>
+    <p class="text-sm leading-relaxed text-text-secondary">
+      {description}
+    </p>
+  </div>
+</article>

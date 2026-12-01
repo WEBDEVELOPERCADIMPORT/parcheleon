@@ -1,0 +1,156 @@
+---
+// src/components/common/Navbar.astro
+import type { Lang } from "../../i18n/config.i18n";
+import { LANGUAGES } from "../../i18n/config.i18n";
+import { useTranslations } from "../../i18n/utils.i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const currentPath = Astro.url.pathname.replace(/^\/[a-z]{2}(\/|$)/, "/");
+const switchLangHref = (targetLang: string) =>
+  `/${targetLang}${currentPath === "/" ? "/" : currentPath}`;
+---
+
+<header
+  class="sticky top-0 z-50 bg-brand-primary text-text-inverse shadow-md"
+  data-animate="fade-in"
+>
+  <div class="container-site relative flex items-center justify-between h-18 md:h-20 gap-6">
+    <!-- Overhanging Large Logo (matches reference screenshot) -->
+    <a
+      href={`/${lang}/`}
+      class="relative z-20 shrink-0 flex items-center transition-transform duration-200 hover:scale-105"
+      aria-label={t.brandName}
+    >
+      <img
+        src="/images/stores/parche-leon-logo.png"
+        alt={t.logoAlt}
+        class="h-20 sm:h-24 md:h-28 w-auto object-contain translate-y-3 md:translate-y-4 drop-shadow-xl"
+      />
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <nav class="hidden lg:flex items-center gap-8 text-sm xl:text-base font-extrabold uppercase tracking-wide">
+      {
+        t.navLinks.map((item) => (
+          <a
+            href={item.href}
+            class="text-text-inverse hover:text-brand-accent transition-colors py-1"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <!-- Top-Right Language Switcher Dropdown (identical to reference) -->
+    <div class="hidden md:flex items-start self-start pt-1.5">
+      <div class="relative">
+        <select
+          aria-label={t.navbar.languageLabel}
+          class="navbar-lang-select appearance-none bg-surface-base text-text-primary text-xs font-semibold rounded-sm pl-3 pr-8 py-1.5 shadow-sm border border-border-subtle cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-accent"
+        >
+          {
+            Object.keys(LANGUAGES).map((code) => (
+              <option value={switchLangHref(code)} selected={code === lang}>
+                {t.navbar.languages[code as Lang]}
+              </option>
+            ))
+          }
+        </select>
+        <svg
+          class="pointer-events-none w-3.5 h-3.5 text-text-secondary absolute right-2.5 top-1/2 -translate-y-1/2"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button
+      type="button"
+      class="lg:hidden p-2 rounded text-text-inverse hover:bg-brand-primary-dark transition-colors cursor-pointer"
+      aria-label={t.navbar.menuToggleAria}
+      data-mobile-menu-toggle
+    >
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Dropdown -->
+  <div
+    class="hidden lg:hidden bg-brand-primary-dark border-t border-white/15 px-4 pt-6 pb-5 space-y-3"
+    data-mobile-menu
+  >
+    <nav class="flex flex-col gap-2 text-sm font-extrabold uppercase">
+      {
+        t.navLinks.map((item) => (
+          <a
+            href={item.href}
+            class="py-2 px-2 rounded hover:bg-white/10 transition-colors"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2 pt-2">
+      {
+        Object.keys(LANGUAGES).map((code) => {
+          const isActive = code === lang;
+          return (
+            <a
+              href={switchLangHref(code)}
+              class:list={[
+                "px-3 py-1.5 rounded text-xs font-bold uppercase",
+                isActive
+                  ? "bg-brand-accent text-text-primary"
+                  : "bg-white/15 text-text-inverse",
+              ]}
+            >
+              {t.navbar.languages[code as Lang]}
+            </a>
+          );
+        })
+      }
+    </div>
+  </div>
+</header>
+
+<script>
+  function setupNavbar() {
+    const toggleBtn = document.querySelector<HTMLButtonElement>("[data-mobile-menu-toggle]");
+    const mobileMenu = document.querySelector<HTMLElement>("[data-mobile-menu]");
+
+    if (toggleBtn && mobileMenu && !toggleBtn.dataset.bound) {
+      toggleBtn.dataset.bound = "true";
+      toggleBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+    }
+
+    const langSelect = document.querySelector<HTMLSelectElement>(".navbar-lang-select");
+    if (langSelect && !langSelect.dataset.bound) {
+      langSelect.dataset.bound = "true";
+      langSelect.addEventListener("change", () => {
+        if (langSelect.value) {
+          window.location.href = langSelect.value;
+        }
+      });
+    }
+  }
+
+  setupNavbar();
+  document.addEventListener("astro:page-load", setupNavbar);
+</script>

@@ -1,0 +1,53 @@
+---
+// src/pages/[lang]/where-to-buy.astro
+import Layout from "../../layouts/Layout.astro";
+import whereContent from "../../data/site-where-to-buy-content.json";
+import { LANGUAGES, type Lang } from "../../i18n/config.i18n";
+import { actions } from "astro:actions";
+import StoreLocatorFullSection from "../../components/where-to-buy/sections/StoreLocatorFullSection.astro";
+import OnlinePartnersSection from "../../components/where-to-buy/sections/OnlinePartnersSection.astro";
+
+const lang = Astro.params.lang as Lang;
+
+if (!(lang in LANGUAGES) || !(lang in whereContent)) {
+  return Astro.redirect("/404");
+}
+
+const content = whereContent[lang];
+const initialQuery = Astro.url.searchParams.get("q")?.trim() ?? "";
+
+const { data: physicalRes } = await Astro.callAction(
+  actions.stores.searchStores,
+  {
+    query: initialQuery,
+    type: "physical",
+    source: "places",
+    limit: 60,
+  }
+);
+
+const { data: onlineRes } = await Astro.callAction(
+  actions.stores.searchStores,
+  {
+    query: "",
+    type: "online",
+  }
+);
+
+const initialStores = physicalRes?.data ?? [];
+const onlineStores = onlineRes?.data ?? [];
+---
+
+<Layout
+  title={content.meta.title}
+  lang={lang}
+  description={content.meta.description}
+  image="/images/stores/parche-leon-logo.png"
+>
+  <StoreLocatorFullSection
+    lang={lang}
+    initialStores={initialStores}
+    initialQuery={initialQuery}
+  />
+  <OnlinePartnersSection lang={lang} onlineStores={onlineStores} />
+</Layout>

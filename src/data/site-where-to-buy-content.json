@@ -1,0 +1,72 @@
+{
+  "es": {
+    "brandName": "Parche León® - Dónde Comprar",
+    "meta": {
+      "title": "Dónde Comprar | Parche León® Buscador de Tiendas y Google Maps",
+      "description": "Encuentra tu tienda física más cercana con Google Maps integrado o compra Parche León® en línea."
+    },
+    "hero": {
+      "badge": "PUNTOS DE VENTA AUTORIZADOS",
+      "title": "Dónde Comprar Parche León®",
+      "subtitle": "Busca por ciudad, estado o código postal para ubicar tiendas con dirección exacta en Google Maps."
+    },
+    "locator": {
+      "title": "Buscador de Tiendas Físicas",
+      "placeholder": "Ej. Houston, 77043, TX, Bay Shore...",
+      "searchLabel": "Buscar",
+      "resetLabel": "Ver todas",
+      "countLabel": "tiendas encontradas",
+      "emptyMessage": "No encontramos tiendas para esa búsqueda. Intenta con otra ciudad, estado o código postal.",
+      "openMapsLabel": "Abrir en Google Maps",
+      "selectStoreLabel": "Centrar mapa aquí",
+      "mapHeading": "Vista en Google Maps",
+      "selectedAddressLabel": "Dirección seleccionada:"
+    },
+    "onlinePartners": {
+      "title": "Tiendas Online Autorizadas",
+      "subtitle": "Recibe Parche León® directamente en la puerta de tu casa.",
+      "ctaLabel": "Comprar Ahora"
+    },
+    "distributorCta": {
+      "title": "¿Quieres vender Parche León® en tu tienda?",
+      "subtitle": "Únete a nuestra red de más de 500 distribuidores y farmacias.",
+      "buttonLabel": "Solicitar Distribución",
+      "buttonHref": "/es/#distributors"
+    }
+  },
+  "en": {
+    "brandName": "Parche Leon® - Where to Buy",
+    "meta": {
+      "title": "Where to Buy | Parche Leon® Store Locator & Google Maps",
+      "description": "Find your nearest physical retail store with integrated Google Maps or buy Parche Leon® online."
+    },
+    "hero": {
+      "badge": "AUTHORIZED RETAILERS",
+      "title": "Where to Buy Parche Leon®",
+      "subtitle": "Search by city, state, or ZIP code to view exact store addresses on Google Maps."
+    },
+    "locator": {
+      "title": "Physical Store Locator",
+      "placeholder": "e.g. Houston, 77043, TX, Bay Shore...",
+      "searchLabel": "Search",
+      "resetLabel": "Show all",
+      "countLabel": "stores found",
+      "emptyMessage": "No stores matched your search. Try another city, state, or ZIP code.",
+      "openMapsLabel": "Open in Google Maps",
+      "selectStoreLabel": "Center map here",
+      "mapHeading": "Google Maps View",
+      "selectedAddressLabel": "Selected address:"
+    },
+    "onlinePartners": {
+      "title": "Authorized Online Retailers",
+      "subtitle": "Order Parche Leon® online for convenient home delivery.",
+      "ctaLabel": "Shop Now"
+    },
+    "distributorCta": {
+      "title": "Want to carry Parche Leon® in your store?",
+      "subtitle": "Join our network of over 500 retailers and pharmacies.",
+      "buttonLabel": "Become a Distributor",
+      "buttonHref": "/en/#distributors"
+    }
+  }
+}

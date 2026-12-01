@@ -1,0 +1,28 @@
+---
+// src/pages/404.astro
+import Layout from "../layouts/Layout.astro";
+import globalContent from "../data/site-global-content.json";
+
+const lang = "es" as const;
+const t = globalContent[lang].notFound;
+---
+
+<Layout title={t.title} lang={lang}>
+  <section class="min-h-[65vh] flex flex-col justify-center items-center text-center px-4 py-16" data-animate="fade-up">
+    <h1 class="font-display text-8xl sm:text-9xl font-black text-brand-primary/20 select-none">
+      {t.code}
+    </h1>
+    <p class="text-2xl sm:text-3xl font-extrabold text-text-primary mt-2">
+      {t.heading}
+    </p>
+    <p class="text-sm sm:text-base text-text-secondary mt-2 mb-8 max-w-md">
+      {t.description}
+    </p>
+    <a
+      href={`/${lang}/`}
+      class="bg-brand-primary hover:bg-brand-primary-dark text-text-inverse px-8 py-3 rounded font-bold uppercase text-xs sm:text-sm tracking-wider shadow transition-colors"
+    >
+      {t.ctaText}
+    </a>
+  </section>
+</Layout>

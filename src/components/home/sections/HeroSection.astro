@@ -1,0 +1,184 @@
+---
+// src/components/home/sections/HeroSection.astro
+import type { Lang } from "../../../i18n/config.i18n";
+import homeContent from "../../../data/site-home-content.json";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = (homeContent[lang] ?? homeContent.es).hero;
+const slides = t.slides ?? [];
+---
+
+<section
+  class="relative overflow-hidden bg-brand-accent"
+  data-hero-carousel
+  data-animate="fade-in"
+>
+  <div class="relative w-full">
+    {
+      slides.map((slide, idx) => (
+        <div
+          class:list={[
+            "hero-slide relative w-full transition-opacity duration-700",
+            idx === 0 ? "block opacity-100" : "hidden opacity-0",
+          ]}
+          data-slide-index={idx}
+        >
+          <!-- Desktop Banner Image -->
+          <img
+            src={slide.desktopImage}
+            alt={slide.alt}
+            loading={idx === 0 ? "eager" : "lazy"}
+            class="hidden md:block w-full h-auto max-h-[600px] object-cover object-center"
+          />
+
+          <!-- Mobile Banner Image -->
+          <img
+            src={slide.mobileImage}
+            alt={slide.alt}
+            loading={idx === 0 ? "eager" : "lazy"}
+            class="block md:hidden w-full h-auto object-cover object-center"
+          />
+
+          <!-- CTA Buttons Overlay (Bottom Left inside max-w-7xl container) -->
+          <div class="absolute inset-x-0 bottom-5 sm:bottom-8 md:bottom-10 z-20 pointer-events-none">
+            <div class="container-site">
+              <div class="flex flex-wrap items-center gap-3 sm:gap-4 pointer-events-auto">
+                <a
+                  href={slide.primaryCtaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center bg-brand-primary hover:bg-brand-primary-dark text-text-inverse font-extrabold uppercase text-xs sm:text-sm tracking-wider px-5 sm:px-7 py-2.5 sm:py-3 rounded shadow-lg transition-all duration-200 hover:-translate-y-0.5"
+                >
+                  {slide.primaryCtaLabel}
+                </a>
+                <a
+                  href={slide.secondaryCtaUrl}
+                  class="inline-flex items-center justify-center bg-brand-primary hover:bg-brand-primary-dark text-text-inverse font-extrabold uppercase text-xs sm:text-sm tracking-wider px-5 sm:px-7 py-2.5 sm:py-3 rounded shadow-lg transition-all duration-200 hover:-translate-y-0.5"
+                >
+                  {slide.secondaryCtaLabel}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))
+    }
+
+    <!-- Prev / Next Controls -->
+    <button
+      type="button"
+      class="hero-prev absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/40 hover:bg-brand-primary text-white flex items-center justify-center transition-colors cursor-pointer"
+      aria-label={t.prevAria}
+    >
+      <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      class="hero-next absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/40 hover:bg-brand-primary text-white flex items-center justify-center transition-colors cursor-pointer"
+      aria-label={t.nextAria}
+    >
+      <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+
+    <!-- Dot Indicators -->
+    <div class="absolute bottom-3 right-4 sm:right-8 z-30 flex items-center gap-2">
+      {
+        slides.map((_, idx) => (
+          <button
+            type="button"
+            class:list={[
+              "hero-dot w-2.5 h-2.5 rounded-full transition-all cursor-pointer",
+              idx === 0 ? "bg-brand-primary w-6" : "bg-white/70 hover:bg-white",
+            ]}
+            aria-label={`${t.dotAria} ${idx + 1}`}
+            data-dot-index={idx}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  function setupHeroCarousel() {
+    const root = document.querySelector<HTMLElement>("[data-hero-carousel]");
+    if (!root || root.dataset.bound) return;
+    root.dataset.bound = "true";
+
+    const slides = Array.from(root.querySelectorAll<HTMLElement>(".hero-slide"));
+    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>(".hero-dot"));
+    const prevBtn = root.querySelector<HTMLButtonElement>(".hero-prev");
+    const nextBtn = root.querySelector<HTMLButtonElement>(".hero-next");
+
+    if (slides.length <= 1) return;
+
+    let current = 0;
+    let timer: number | undefined;
+
+    const goTo = (index: number) => {
+      const nextIndex = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const active = i === nextIndex;
+        slide.classList.toggle("hidden", !active);
+        slide.classList.toggle("block", active);
+        slide.classList.toggle("opacity-100", active);
+        slide.classList.toggle("opacity-0", !active);
+      });
+      dots.forEach((dot, i) => {
+        const active = i === nextIndex;
+        dot.classList.toggle("bg-brand-primary", active);
+        dot.classList.toggle("w-6", active);
+        dot.classList.toggle("bg-white/70", !active);
+        dot.classList.toggle("w-2.5", !active);
+      });
+      current = nextIndex;
+    };
+
+    const startAuto = () => {
+      stopAuto();
+      timer = window.setInterval(() => goTo(current + 1), 5000);
+    };
+
+    const stopAuto = () => {
+      if (timer !== undefined) {
+        clearInterval(timer);
+        timer = undefined;
+      }
+    };
+
+    prevBtn?.addEventListener("click", () => {
+      goTo(current - 1);
+      startAuto();
+    });
+
+    nextBtn?.addEventListener("click", () => {
+      goTo(current + 1);
+      startAuto();
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const idx = Number(dot.dataset.dotIndex ?? 0);
+        goTo(idx);
+        startAuto();
+      });
+    });
+
+    root.addEventListener("mouseenter", stopAuto);
+    root.addEventListener("mouseleave", startAuto);
+
+    startAuto();
+  }
+
+  setupHeroCarousel();
+  document.addEventListener("astro:page-load", setupHeroCarousel);
+</script>

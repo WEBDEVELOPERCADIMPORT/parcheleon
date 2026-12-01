@@ -1,0 +1,84 @@
+---
+// src/components/where-to-buy/sections/OnlinePartnersSection.astro
+import type { Lang } from "../../../i18n/config.i18n";
+import type { StoreItem } from "../../../actions/stores/searchStores.action";
+import whereContent from "../../../data/site-where-to-buy-content.json";
+
+interface Props {
+  lang: Lang;
+  onlineStores: StoreItem[];
+}
+
+const { lang, onlineStores } = Astro.props;
+const t = whereContent[lang] ?? whereContent.es;
+---
+
+<section class="bg-surface-base py-14 sm:py-16 border-t border-border-subtle">
+  <div class="container-site">
+    <div class="text-center max-w-2xl mx-auto mb-10" data-animate="fade-up">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-primary tracking-tight">
+        {t.onlinePartners.title}
+      </h2>
+      <p class="mt-2 text-sm sm:text-base text-text-secondary">
+        {t.onlinePartners.subtitle}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+      {
+        onlineStores.map((store, idx) => (
+          <article
+            class="bg-surface-card border border-border-subtle rounded-md p-6 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm hover:shadow-md transition-shadow"
+            data-animate="fade-up"
+            data-delay={idx * 100}
+          >
+            <div class="flex flex-col items-center sm:items-start text-center sm:text-left">
+              <img
+                src={store.logo}
+                alt={store.name}
+                loading="lazy"
+                class="h-12 w-auto object-contain mb-3"
+              />
+              <h3 class="text-lg font-extrabold text-text-primary">
+                {store.name}
+              </h3>
+              <p class="text-xs sm:text-sm text-text-secondary mt-1">
+                {store.address[lang] ?? store.address.es}
+              </p>
+            </div>
+
+            <a
+              href={store.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="shrink-0 bg-brand-primary hover:bg-brand-primary-dark text-text-inverse font-bold uppercase text-xs tracking-wider px-6 py-3 rounded shadow-sm transition-colors"
+            >
+              {t.onlinePartners.ctaLabel}
+            </a>
+          </article>
+        ))
+      }
+    </div>
+
+    <!-- Distributor CTA Banner -->
+    <div
+      class="mt-14 max-w-4xl mx-auto bg-gradient-to-r from-brand-primary to-brand-primary-dark text-text-inverse rounded-md p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md"
+      data-animate="scale-in"
+    >
+      <div class="text-center sm:text-left">
+        <h3 class="text-xl font-extrabold">
+          {t.distributorCta.title}
+        </h3>
+        <p class="text-sm text-white/90 mt-1">
+          {t.distributorCta.subtitle}
+        </p>
+      </div>
+      <a
+        href={t.distributorCta.buttonHref}
+        class="shrink-0 bg-brand-accent hover:bg-brand-accent-light text-text-primary font-bold uppercase text-xs sm:text-sm tracking-wider px-6 py-3 rounded shadow transition-colors"
+      >
+        {t.distributorCta.buttonLabel}
+      </a>
+    </div>
+  </div>
+</section>

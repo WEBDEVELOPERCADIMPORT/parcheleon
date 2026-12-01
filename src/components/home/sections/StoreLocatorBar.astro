@@ -1,0 +1,194 @@
+---
+// src/components/home/sections/StoreLocatorBar.astro
+import type { Lang } from "../../../i18n/config.i18n";
+import homeContent from "../../../data/site-home-content.json";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = (homeContent[lang] ?? homeContent.es).storeLocator;
+---
+
+<section
+  id="store-locator"
+  class="bg-surface-muted py-12 sm:py-14 border-b border-border-subtle"
+  data-animate="fade-up"
+>
+  <div class="container-site text-center">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-primary tracking-tight">
+      {t.title}
+    </h2>
+    <p class="mt-2 text-sm sm:text-base text-text-secondary">
+      {t.subtitle}
+    </p>
+
+    <form
+      id="home-store-locator-form"
+      class="mt-6 max-w-2xl mx-auto flex flex-col sm:flex-row gap-2 sm:gap-0 shadow-sm"
+      data-lang={lang}
+      data-empty-msg={t.emptyMessage}
+      data-searching-label={t.searchingLabel}
+      data-button-label={t.buttonLabel}
+      data-view-map-label={t.viewOnMapLabel}
+      data-select-map-label={t.selectMapLabel}
+      data-results-title={t.resultsTitle}
+    >
+      <input
+        type="text"
+        name="query"
+        required
+        minlength="2"
+        placeholder={t.placeholder}
+        class="flex-1 bg-surface-base border border-border-subtle sm:border-r-0 rounded sm:rounded-r-none px-4 py-3 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-brand-primary/40"
+      />
+      <button
+        type="submit"
+        class="bg-brand-primary hover:bg-brand-primary-dark text-text-inverse font-bold uppercase text-sm tracking-wider px-8 py-3 rounded sm:rounded-l-none transition-colors cursor-pointer"
+      >
+        {t.buttonLabel}
+      </button>
+    </form>
+
+    <!-- Dynamic Results + Integrated Google Map -->
+    <div id="home-store-results-wrapper" class="hidden mt-8 text-left">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="home-store-results-heading" class="text-base font-extrabold text-text-primary uppercase tracking-wide">
+          {t.resultsTitle}
+        </h3>
+        <a
+          href={`/${lang}/where-to-buy`}
+          class="text-xs font-bold text-brand-primary hover:underline uppercase tracking-wider"
+        >
+          {t.seeAllStoresLabel} &rsaquo;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div
+          id="home-store-results-list"
+          class="lg:col-span-5 space-y-3 max-h-[380px] overflow-y-auto pr-1"
+        ></div>
+
+        <div class="lg:col-span-7 bg-surface-base border border-border-subtle rounded-md overflow-hidden shadow-sm">
+          <div class="px-4 py-2.5 bg-surface-card border-b border-border-subtle flex items-center justify-between">
+            <span id="home-map-active-name" class="text-xs font-bold text-text-primary truncate">
+              {t.mapTitle}
+            </span>
+          </div>
+          <iframe
+            id="home-store-google-map"
+            title={t.mapTitle}
+            class="w-full h-[340px] border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src=""
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+    <p id="home-store-empty" class="hidden mt-5 text-sm font-semibold text-brand-primary"></p>
+  </div>
+</section>
+
+<script>
+  import { actions } from "astro:actions";
+
+  function setupHomeStoreLocator() {
+    const form = document.getElementById("home-store-locator-form") as HTMLFormElement | null;
+    if (!form || form.dataset.bound) return;
+    form.dataset.bound = "true";
+
+    const input = form.querySelector<HTMLInputElement>('input[name="query"]');
+    const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const resultsWrapper = document.getElementById("home-store-results-wrapper");
+    const resultsList = document.getElementById("home-store-results-list");
+    const emptyMsg = document.getElementById("home-store-empty");
+    const mapIframe = document.getElementById("home-store-google-map") as HTMLIFrameElement | null;
+    const mapActiveName = document.getElementById("home-map-active-name");
+
+    const lang = (form.dataset.lang || "es") as "es" | "en";
+    const emptyText = form.dataset.emptyMsg || "";
+    const searchingLabel = form.dataset.searchingLabel || "...";
+    const buttonLabel = form.dataset.buttonLabel || "Search";
+    const viewMapLabel = form.dataset.viewMapLabel || "Google Maps";
+    const selectMapLabel = form.dataset.selectMapLabel || "Show on Map";
+
+    const updateMap = (name: string, address: string) => {
+      if (!mapIframe) return;
+      const q = encodeURIComponent(`${name}, ${address}`);
+      mapIframe.src = `https://maps.google.com/maps?q=${q}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+      if (mapActiveName) {
+        mapActiveName.textContent = `${name} — ${address}`;
+      }
+    };
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const query = input?.value.trim() || "";
+      if (query.length < 2) return;
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = searchingLabel;
+      }
+
+      const { data, error } = await actions.stores.searchStores({
+        query,
+        type: "physical",
+        source: "places",
+        limit: 20,
+      });
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = buttonLabel;
+      }
+
+      if (error || !data || data.data.length === 0) {
+        resultsWrapper?.classList.add("hidden");
+        if (emptyMsg) {
+          emptyMsg.textContent = emptyText;
+          emptyMsg.classList.remove("hidden");
+        }
+        return;
+      }
+
+      emptyMsg?.classList.add("hidden");
+      resultsWrapper?.classList.remove("hidden");
+
+      if (resultsList) {
+        resultsList.innerHTML = "";
+        data.data.forEach((store, idx) => {
+          const addr = store.localizedAddress?.[lang] || store.address;
+          const card = document.createElement("div");
+          card.className =
+            "bg-surface-base border border-border-subtle rounded-md p-4 shadow-sm hover:border-brand-primary transition-colors";
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="font-extrabold text-sm text-text-primary uppercase">${store.name}</h4>
+              <span class="shrink-0 text-xs font-bold px-2.5 py-0.5 rounded bg-brand-primary/10 text-brand-primary">${store.state ? `${store.state} ` : ""}${store.zipCode}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-text-secondary mt-1.5">${addr}</p>
+            <div class="flex items-center justify-between gap-2 mt-2.5 pt-2 border-t border-border-subtle/70">
+              <button type="button" class="text-xs font-bold text-brand-primary hover:underline cursor-pointer" data-pick-map>${selectMapLabel}</button>
+              <a href="${store.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-text-secondary hover:text-brand-primary">${viewMapLabel} &rsaquo;</a>
+            </div>
+          `;
+          const pickBtn = card.querySelector("[data-pick-map]");
+          pickBtn?.addEventListener("click", () => updateMap(store.name, `${addr} ${store.zipCode}`.trim()));
+          resultsList.appendChild(card);
+
+          if (idx === 0) {
+            updateMap(store.name, `${addr} ${store.zipCode}`.trim());
+          }
+        });
+      }
+    });
+  }
+
+  setupHomeStoreLocator();
+  document.addEventListener("astro:page-load", setupHomeStoreLocator);
+</script>

@@ -1,0 +1,28 @@
+---
+// src/pages/[lang]/how-it-works.astro
+import Layout from "../../layouts/Layout.astro";
+import howContent from "../../data/site-how-it-works-content.json";
+import { LANGUAGES, type Lang } from "../../i18n/config.i18n";
+import StepsSection from "../../components/how-it-works/sections/StepsSection.astro";
+import MechanismVisualSection from "../../components/home/sections/MechanismVisualSection.astro";
+import FaqSection from "../../components/how-it-works/sections/FaqSection.astro";
+
+const lang = Astro.params.lang as Lang;
+
+if (!(lang in LANGUAGES) || !(lang in howContent)) {
+  return Astro.redirect("/404");
+}
+
+const content = howContent[lang];
+---
+
+<Layout
+  title={content.meta.title}
+  lang={lang}
+  description={content.meta.description}
+  image="/images/home/body-mechanism.jpg"
+>
+  <StepsSection lang={lang} />
+  <MechanismVisualSection lang={lang} />
+  <FaqSection lang={lang} />
+</Layout>

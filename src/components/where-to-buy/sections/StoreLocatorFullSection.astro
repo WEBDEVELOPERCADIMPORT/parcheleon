@@ -1,0 +1,255 @@
+---
+// src/components/where-to-buy/sections/StoreLocatorFullSection.astro
+import type { Lang } from "../../../i18n/config.i18n";
+import type { StoreItem } from "../../../actions/stores/searchStores.action";
+import whereContent from "../../../data/site-where-to-buy-content.json";
+import StoreResultItem from "../../home/components/StoreResultItem.astro";
+
+interface Props {
+  lang: Lang;
+  initialStores: StoreItem[];
+  initialQuery?: string;
+}
+
+const { lang, initialStores, initialQuery = "" } = Astro.props;
+const t = whereContent[lang] ?? whereContent.es;
+const firstStore = initialStores[0];
+const firstAddress = firstStore
+  ? firstStore.localizedAddress?.[lang] ?? firstStore.address
+  : "";
+const initialMapQuery = firstStore
+  ? encodeURIComponent(`${firstStore.name}, ${firstAddress} ${firstStore.zipCode}`)
+  : encodeURIComponent("United States");
+---
+
+<!-- Compact Header -->
+<section class="bg-gradient-to-r from-brand-primary to-brand-primary-dark text-text-inverse py-12 sm:py-14">
+  <div class="container-site text-center max-w-3xl" data-animate="fade-up">
+    <span class="inline-block bg-brand-accent text-text-primary text-xs font-extrabold uppercase tracking-widest px-3 py-1 rounded mb-3">
+      {t.hero.badge}
+    </span>
+    <h1 class="font-display text-3xl sm:text-5xl font-black uppercase tracking-tight">
+      {t.hero.title}
+    </h1>
+    <p class="mt-3 text-sm sm:text-base text-white/90">
+      {t.hero.subtitle}
+    </p>
+  </div>
+</section>
+
+<!-- Full Store Locator + Integrated Google Maps -->
+<section class="bg-surface-muted py-12 sm:py-16">
+  <div class="container-site">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6" data-animate="fade-up">
+      <div>
+        <h2 class="text-2xl font-extrabold text-brand-primary">
+          {t.locator.title}
+        </h2>
+        <p class="text-sm text-text-secondary mt-1">
+          <span id="full-locator-count" class="font-bold text-text-primary">{initialStores.length}</span>{" "}
+          {t.locator.countLabel}
+        </p>
+      </div>
+
+      <form
+        id="full-store-locator-form"
+        class="flex flex-col sm:flex-row gap-2 w-full md:w-auto md:min-w-[420px]"
+        data-lang={lang}
+        data-count-label={t.locator.countLabel}
+        data-empty-msg={t.locator.emptyMessage}
+        data-open-maps-label={t.locator.openMapsLabel}
+        data-select-store-label={t.locator.selectStoreLabel}
+      >
+        <input
+          type="text"
+          name="query"
+          value={initialQuery}
+          placeholder={t.locator.placeholder}
+          class="flex-1 bg-surface-base border border-border-subtle rounded px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-brand-primary/40"
+        />
+        <button
+          type="submit"
+          class="bg-brand-primary hover:bg-brand-primary-dark text-text-inverse font-bold uppercase text-xs tracking-wider px-5 py-2.5 rounded transition-colors cursor-pointer"
+        >
+          {t.locator.searchLabel}
+        </button>
+        <button
+          type="button"
+          id="full-locator-reset-btn"
+          class="bg-surface-base hover:bg-surface-card border border-border-subtle text-text-primary font-bold uppercase text-xs tracking-wider px-4 py-2.5 rounded transition-colors cursor-pointer"
+        >
+          {t.locator.resetLabel}
+        </button>
+      </form>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Store List -->
+      <div class="lg:col-span-5 space-y-3">
+        <div
+          id="full-locator-list"
+          class="space-y-3 max-h-[540px] overflow-y-auto pr-1"
+        >
+          {
+            initialStores.map((store) => (
+              <StoreResultItem
+                store={store}
+                lang={lang}
+                viewOnMapLabel={t.locator.openMapsLabel}
+                selectMapLabel={t.locator.selectStoreLabel}
+              />
+            ))
+          }
+        </div>
+        <p
+          id="full-locator-empty"
+          class:list={[
+            "text-sm font-semibold text-brand-primary bg-surface-base border border-border-subtle rounded p-4",
+            initialStores.length > 0 && "hidden",
+          ]}
+        >
+          {t.locator.emptyMessage}
+        </p>
+      </div>
+
+      <!-- Integrated Google Map -->
+      <div
+        class="lg:col-span-7 bg-surface-base border border-border-subtle rounded-md overflow-hidden shadow-md lg:sticky lg:top-20"
+        data-animate="fade-in"
+      >
+        <div class="px-4 py-3 bg-surface-card border-b border-border-subtle">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-brand-primary">
+            {t.locator.mapHeading}
+          </p>
+          <p id="full-map-active-address" class="text-xs sm:text-sm font-bold text-text-primary mt-0.5 truncate">
+            {firstStore ? `${firstStore.name} — ${firstAddress}` : t.locator.selectedAddressLabel}
+          </p>
+        </div>
+        <iframe
+          id="full-store-google-map"
+          title={t.locator.mapHeading}
+          class="w-full h-[460px] sm:h-[500px] border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src={`https://maps.google.com/maps?q=${initialMapQuery}&t=&z=14&ie=UTF8&iwloc=&output=embed`}
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { actions } from "astro:actions";
+
+  function setupFullStoreLocator() {
+    const form = document.getElementById("full-store-locator-form") as HTMLFormElement | null;
+    if (!form || form.dataset.bound) return;
+    form.dataset.bound = "true";
+
+    const input = form.querySelector<HTMLInputElement>('input[name="query"]');
+    const resetBtn = document.getElementById("full-locator-reset-btn");
+    const listEl = document.getElementById("full-locator-list");
+    const emptyEl = document.getElementById("full-locator-empty");
+    const countEl = document.getElementById("full-locator-count");
+    const mapIframe = document.getElementById("full-store-google-map") as HTMLIFrameElement | null;
+    const activeAddrEl = document.getElementById("full-map-active-address");
+
+    const lang = (form.dataset.lang || "es") as "es" | "en";
+    const openMapsLabel = form.dataset.openMapsLabel || "Open in Google Maps";
+    const selectStoreLabel = form.dataset.selectStoreLabel || "Center map here";
+
+    const updateMap = (name: string, address: string) => {
+      if (!mapIframe) return;
+      const q = encodeURIComponent(`${name}, ${address}`);
+      mapIframe.src = `https://maps.google.com/maps?q=${q}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+      if (activeAddrEl) {
+        activeAddrEl.textContent = `${name} — ${address}`;
+      }
+    };
+
+    const bindMapButtons = () => {
+      document.querySelectorAll<HTMLButtonElement>(".select-store-map-btn").forEach((btn) => {
+        if (btn.dataset.bound) return;
+        btn.dataset.bound = "true";
+        btn.addEventListener("click", () => {
+          updateMap(btn.dataset.mapName || "", btn.dataset.mapAddress || "");
+        });
+      });
+    };
+
+    bindMapButtons();
+
+    const runSearch = async (query: string) => {
+      const { data, error } = await actions.stores.searchStores({
+        query,
+        type: "physical",
+        source: "places",
+        limit: 100,
+      });
+
+      if (error || !data) return;
+
+      const stores = data.data;
+      if (countEl) countEl.textContent = String(stores.length);
+
+      if (!listEl) return;
+      listEl.innerHTML = "";
+
+      if (stores.length === 0) {
+        emptyEl?.classList.remove("hidden");
+        return;
+      }
+
+      emptyEl?.classList.add("hidden");
+
+      stores.forEach((store, idx) => {
+        const addr = store.localizedAddress?.[lang] || store.address;
+        const fullAddr = `${addr} ${store.zipCode}`.trim();
+        const card = document.createElement("div");
+        card.className =
+          "store-result-card bg-surface-base border border-border-subtle rounded-md p-4 shadow-sm hover:border-brand-primary/50 hover:shadow-md transition-all flex flex-col justify-between gap-3";
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="font-extrabold text-sm sm:text-base text-text-primary uppercase tracking-tight">${store.name}</h4>
+              ${
+                store.zipCode
+                  ? `<span class="shrink-0 text-xs font-bold px-2.5 py-0.5 rounded bg-brand-primary/10 text-brand-primary">${store.state ? `${store.state} ` : ""}${store.zipCode}</span>`
+                  : ""
+              }
+            </div>
+            <p class="text-xs sm:text-sm text-text-secondary mt-1.5 leading-relaxed">${addr}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-border-subtle/70">
+            <button type="button" class="select-store-map-btn inline-flex items-center gap-1.5 text-xs font-bold text-brand-primary hover:text-brand-primary-dark transition-colors cursor-pointer" data-map-name="${store.name.replace(/"/g, "&quot;")}" data-map-address="${fullAddr.replace(/"/g, "&quot;")}">
+              ${selectStoreLabel}
+            </button>
+            <a href="${store.url}" target="_blank" rel="noopener noreferrer" class="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-text-secondary hover:text-brand-primary transition-colors">
+              ${openMapsLabel} &rsaquo;
+            </a>
+          </div>
+        `;
+        listEl.appendChild(card);
+
+        if (idx === 0) {
+          updateMap(store.name, fullAddr);
+        }
+      });
+
+      bindMapButtons();
+    };
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runSearch(input?.value.trim() || "");
+    });
+
+    resetBtn?.addEventListener("click", () => {
+      if (input) input.value = "";
+      runSearch("");
+    });
+  }
+
+  setupFullStoreLocator();
+  document.addEventListener("astro:page-load", setupFullStoreLocator);
+</script>

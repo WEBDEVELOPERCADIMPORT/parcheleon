@@ -1,0 +1,43 @@
+---
+// src/components/home/sections/BenefitsGridSection.astro
+import type { Lang } from "../../../i18n/config.i18n";
+import homeContent from "../../../data/site-home-content.json";
+import BenefitCard from "../components/BenefitCard.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = (homeContent[lang] ?? homeContent.es).benefits;
+---
+
+<section id="pain-relief" class="bg-surface-base py-16 sm:py-20">
+  <div class="container-site">
+    <div class="max-w-5xl mx-auto text-center" data-animate="fade-up">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-primary tracking-tight">
+        {t.title}
+      </h2>
+      <p class="mt-6 text-base sm:text-lg leading-relaxed text-text-secondary text-left">
+        {t.paragraph1}
+      </p>
+      <p class="mt-4 text-base sm:text-lg leading-relaxed text-text-secondary text-left">
+        {t.paragraph2}
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+      {
+        t.cards.map((card, index) => (
+          <BenefitCard
+            title={card.title}
+            description={card.description}
+            image={card.image}
+            imageAlt={card.imageAlt}
+            delay={index * 100}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>

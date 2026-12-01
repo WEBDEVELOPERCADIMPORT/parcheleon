@@ -1,0 +1,124 @@
+{
+  "es": {
+    "brandName": "Parche León® - Cómo Funciona",
+    "meta": {
+      "title": "Cómo Funciona | Parche León® Terapia de Calor",
+      "description": "Descubre cómo actúa la terapia de calor de Parche León en 3 fases para aliviar dolores musculares, lumbares y articulares."
+    },
+    "hero": {
+      "badge": "TERAPIA DE CALOR DIRIGIDA",
+      "title": "Cómo Funciona Parche León®",
+      "subtitle": "Calor terapéutico portátil de acción rápida que incrementa la circulación sanguínea y bloquea las señales de dolor.",
+      "ctaLabel": "Encontrar Tienda",
+      "ctaUrl": "/es/where-to-buy"
+    },
+    "steps": {
+      "title": "Alivio Efectivo en 3 Fases",
+      "subtitle": "Diseñado para adherirse cómodamente a tu piel y acompañarte en tu rutina diaria.",
+      "items": [
+        {
+          "number": "01",
+          "title": "Activación Térmica",
+          "description": "Limpia y seca la zona afectada. Retira la película protectora y aplica el parche directamente sobre el área con molestia para iniciar la liberación gradual de calor."
+        },
+        {
+          "number": "02",
+          "title": "Estimulación y Flujo Sanguíneo",
+          "description": "El calor terapéutico dilata los vasos sanguíneos locales, aumentando el aporte de oxígeno y nutrientes hacia músculos rígidos y articulaciones fatigadas."
+        },
+        {
+          "number": "03",
+          "title": "Bloqueo de Señales de Dolor",
+          "description": "Los termorreceptores cutáneos estimulados interrumpen la transmisión de señales de dolor hacia el cerebro, brindando alivio sostenido y mayor movilidad."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Preguntas Frecuentes",
+      "subtitle": "Resuelve tus dudas sobre el uso correcto y precauciones de Parche León®.",
+      "items": [
+        {
+          "id": "faq-1",
+          "question": "¿Cuánto tiempo debo dejar puesto el parche?",
+          "answer": "Se recomienda aplicar un parche sobre la piel limpia y seca por un máximo de 8 horas continuas en la misma zona."
+        },
+        {
+          "id": "faq-2",
+          "question": "¿Puedo usarlo mientras trabajo o hago ejercicio?",
+          "answer": "Sí. Su diseño adhesivo delgado y portátil se adapta al movimiento del cuerpo, permitiéndote llevarlo bajo la ropa durante tus actividades cotidianas."
+        },
+        {
+          "id": "faq-3",
+          "question": "¿En qué zonas del cuerpo se puede aplicar?",
+          "answer": "Es ideal para cuello, espalda alta, zona lumbar, hombros, rodillas y músculos fatigados. Evita aplicarlo sobre piel irritada o heridas abiertas."
+        },
+        {
+          "id": "faq-4",
+          "question": "¿Dónde puedo comprar Parche León®?",
+          "answer": "Está disponible en línea a través de Vas al Super y en más de 400 tiendas y farmacias en Estados Unidos."
+        }
+      ]
+    }
+  },
+  "en": {
+    "brandName": "Parche Leon® - How It Works",
+    "meta": {
+      "title": "How It Works | Parche Leon® Heat Therapy",
+      "description": "Learn how Parche Leon heat therapy works in 3 phases to relieve muscle, lower back, and joint pain."
+    },
+    "hero": {
+      "badge": "TARGETED HEAT THERAPY",
+      "title": "How Parche Leon® Works",
+      "subtitle": "Portable, fast-acting therapeutic heat that increases blood flow and helps block pain signals.",
+      "ctaLabel": "Find a Store",
+      "ctaUrl": "/en/where-to-buy"
+    },
+    "steps": {
+      "title": "Effective Relief in 3 Phases",
+      "subtitle": "Designed to adhere comfortably to your skin and move with you throughout your daily routine.",
+      "items": [
+        {
+          "number": "01",
+          "title": "Thermal Activation",
+          "description": "Clean and dry the affected area. Peel off the protective backing and apply the patch directly to the sore spot to start gentle, consistent warmth."
+        },
+        {
+          "number": "02",
+          "title": "Increased Blood Flow",
+          "description": "Therapeutic warmth helps dilate local blood vessels, delivering oxygen and nutrients to stiff muscles and fatigued joints."
+        },
+        {
+          "number": "03",
+          "title": "Pain Signal Blocking",
+          "description": "Heat stimulates sensory receptors in the skin to reduce the transmission of pain signals to the brain, restoring comfort and mobility."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "subtitle": "Everything you need to know about proper use and care with Parche Leon®.",
+      "items": [
+        {
+          "id": "faq-1",
+          "question": "How long should I wear the patch?",
+          "answer": "Apply one patch to clean, dry skin for up to 8 hours at a time on the same area."
+        },
+        {
+          "id": "faq-2",
+          "question": "Can I wear it while working or exercising?",
+          "answer": "Yes. Its slim, portable adhesive design stays securely in place under clothing during everyday activities."
+        },
+        {
+          "id": "faq-3",
+          "question": "Which body areas can I apply it to?",
+          "answer": "It is ideal for the neck, upper back, lower back, shoulders, knees, and sore muscles. Do not apply on broken or irritated skin."
+        },
+        {
+          "id": "faq-4",
+          "question": "Where can I buy Parche Leon®?",
+          "answer": "You can order online at Vas al Super or find it in over 400 retail stores and pharmacies across the United States."
+        }
+      ]
+    }
+  }
+}

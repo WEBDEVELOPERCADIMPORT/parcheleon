@@ -1,0 +1,89 @@
+---
+// src/components/common/Footer.astro
+import type { Lang } from "../../i18n/config.i18n";
+import { useTranslations } from "../../i18n/utils.i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<footer class="bg-surface-base border-t border-border-subtle" data-animate="fade-up">
+  <div class="container-site py-14 flex flex-col items-center text-center gap-8">
+    <!-- Made By Pharmadel -->
+    <div class="flex flex-col items-center gap-3">
+      <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-text-secondary">
+        {t.footer.madeByLabel}
+      </span>
+      <a
+        href={t.footer.makerUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-block transition-transform duration-200 hover:scale-105"
+      >
+        <img
+          src="/images/stores/pharmadel-logo.png"
+          alt={t.footer.makerLogoAlt}
+          class="h-16 sm:h-20 w-auto object-contain"
+          loading="lazy"
+        />
+      </a>
+    </div>
+
+    <!-- Social Icons -->
+    <div class="flex items-center gap-4" aria-label={t.footer.socialLabel}>
+      <a
+        href={t.footer.facebookUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t.footer.facebookAria}
+        class="w-10 h-10 rounded bg-[#4A7C38] text-text-inverse flex items-center justify-center hover:bg-brand-primary transition-colors shadow-sm"
+      >
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+          <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+        </svg>
+      </a>
+      <a
+        href={t.footer.instagramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t.footer.instagramAria}
+        class="w-10 h-10 rounded bg-[#4A7C38] text-text-inverse flex items-center justify-center hover:bg-brand-primary transition-colors shadow-sm"
+      >
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+          <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Partner Store -->
+    <div class="flex flex-col items-center gap-3 pt-2">
+      <span class="text-xs sm:text-sm font-bold uppercase tracking-wide text-text-secondary">
+        {t.footer.exclusiveLinesLabel}
+      </span>
+      <a
+        href={t.footer.partnerUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-block transition-transform duration-200 hover:scale-105"
+      >
+        <img
+          src="/images/stores/vas-al-super-logo.png"
+          alt={t.footer.partnerLogoAlt}
+          class="h-16 sm:h-20 w-auto object-contain"
+          loading="lazy"
+        />
+      </a>
+    </div>
+  </div>
+
+  <!-- Copyright Bar -->
+  <div class="bg-surface-muted border-t border-border-subtle py-5 text-center">
+    <p class="text-xs sm:text-sm text-text-secondary">
+      {t.footer.copyright}
+    </p>
+  </div>
+</footer>

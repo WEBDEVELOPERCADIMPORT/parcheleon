@@ -1,0 +1,34 @@
+---
+// src/pages/[lang]/index.astro
+import Layout from "../../layouts/Layout.astro";
+import homeContent from "../../data/site-home-content.json";
+import { LANGUAGES, type Lang } from "../../i18n/config.i18n";
+import HeroSection from "../../components/home/sections/HeroSection.astro";
+import StoreLocatorBar from "../../components/home/sections/StoreLocatorBar.astro";
+import BenefitsGridSection from "../../components/home/sections/BenefitsGridSection.astro";
+import OnlinePurchaseBanner from "../../components/home/sections/OnlinePurchaseBanner.astro";
+import MechanismVisualSection from "../../components/home/sections/MechanismVisualSection.astro";
+import DistributorFormSection from "../../components/home/sections/DistributorFormSection.astro";
+
+const lang = Astro.params.lang as Lang;
+
+if (!(lang in LANGUAGES) || !(lang in homeContent)) {
+  return Astro.redirect("/404");
+}
+
+const content = homeContent[lang];
+---
+
+<Layout
+  title={content.meta.title}
+  lang={lang}
+  description={content.meta.description}
+  image="/images/home/hero-person-pack.jpg"
+>
+  <HeroSection lang={lang} />
+  <StoreLocatorBar lang={lang} />
+  <BenefitsGridSection lang={lang} />
+  <OnlinePurchaseBanner lang={lang} />
+  <MechanismVisualSection lang={lang} />
+  <DistributorFormSection lang={lang} />
+</Layout>
